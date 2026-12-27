@@ -1,0 +1,368 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6658e8">
+<meta name="description" content="Sai Krishna's Daily Life — your personal space for habits, tasks, journaling, study and goals.">  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>SK's JOURNAL</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- Desktop sidebar -->
+    <aside class="sidebar">
+      <a class="brand" href="#" data-view="dashboard">
+        <span class="brand-mark">TSK</span>
+       <span>
+  <strong>MY DAILY LIFE</strong>
+  <small>Your personal space, Sai Krishna</small>
+</span>
+      </a>
+
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="dashboard"><span>⌂</span> Dashboard</button>
+        <button class="nav-link" data-view="habits"><span>✓</span> Habit tracker</button>
+        <button class="nav-link" data-view="diary"><span>▤</span> Digital diary</button>
+        <button class="nav-link" data-view="todos"><span>☷</span> To-do list</button>
+        <button class="nav-link" data-view="routine"><span>◷</span> Daily routine</button>
+        <button class="nav-link" data-view="study"><span>▣</span> Study tracker</button>
+        <button class="nav-link" data-view="goals"><span>◎</span> Personal goals</button>
+        <button class="nav-link" data-view="analytics"><span>▥</span> Analytics</button>
+      </nav>
+
+      <div class="sidebar-label sidebar-bottom-label">PREFERENCES</div>
+      <nav class="main-nav">
+        <button class="nav-link" data-view="backup"><span>⇅</span> Backup & restore</button>
+        <button class="nav-link" data-view="settings"><span>⚙</span> Settings</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="offline-indicator"><span class="status-dot"></span> Personal workspace</div>
+        <small>Your data stays on this device</small>
+      </div>
+    </aside>
+
+    <!-- Main application -->
+    <main class="main-content">
+      <header class="topbar">
+        <div class="mobile-brand">
+          <span class="brand-mark">TSK</span>
+          <strong>MY DAILY LIFE</strong>
+        </div>
+        <div class="topbar-date" id="headerDate"></div>
+        <div class="topbar-actions">
+          <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle theme">◐</button>
+          <div class="avatar" aria-hidden="true">SK</div>
+        </div>
+      </header>
+
+      <div class="page-container">
+
+        <!-- DASHBOARD -->
+        <section class="view active" id="view-dashboard">
+          <div class="page-heading">
+            <div>
+              <p class="eyebrow" id="greeting">WELCOME BACK</p>
+              <h1>Dashboard</h1>
+              <p class="muted" id="dashboardDate">Make today count.</p>
+            </div>
+            <button class="primary-button" data-action="quick-task" type="button">＋ Add a task</button>
+          </div>
+
+          <div class="welcome-panel">
+            <div>
+              <p class="welcome-kicker">A LITTLE PROGRESS EACH DAY</p>
+              <h2>Build a life you’re proud of.</h2>
+              <p>Stay focused, keep your promises to yourself, and make today meaningful.</p>
+            </div>
+            <div class="welcome-symbol" aria-hidden="true">✦</div>
+          </div>
+
+          <div class="section-heading">
+            <div><h2>Today's overview</h2><p class="muted">Your progress at a glance</p></div>
+          </div>
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-icon purple">✓</div>
+              <p>Habit completion</p>
+              <strong id="dashHabitPercent">0%</strong>
+              <div class="progress-track"><span id="dashHabitBar"></span></div>
+            </article>
+          <article class="stat-card" id="pendingTasksCard"
+         role="button" tabindex="0"
+         style="cursor: pointer;"
+         title="Click to view pending tasks"
+         aria-label="View pending tasks">
+  <div class="stat-icon orange">☷</div>
+  <p>Pending tasks</p>
+  <strong id="dashPendingTasks">0</strong>
+  <small class="muted">Click to view tasks →</small>
+</article>
+            <article class="stat-card">
+              <div class="stat-icon blue">◷</div>
+              <p>Study time today</p>
+              <strong id="dashStudyHours">0m</strong>
+              <small class="muted">Total focused time</small>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon green">◎</div>
+              <p>Daily progress</p>
+              <strong id="dashProgress">0%</strong>
+              <small class="muted">Habits and tasks</small>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel">
+              <div class="panel-heading">
+                <div><h2>Today's habits</h2><p class="muted">Small actions, big changes</p></div>
+                <button class="text-button" data-view="habits" type="button">View all →</button>
+              </div>
+              <div id="dashHabits" class="compact-list empty-state">Your habits will appear here.</div>
+            </article>
+            <article class="panel">
+              <div class="panel-heading">
+                <div><h2>Priority tasks</h2><p class="muted">What needs your attention</p></div>
+                <button class="text-button" data-view="todos" type="button">View all →</button>
+              </div>
+              <div id="dashTasks" class="compact-list empty-state">No pending tasks yet.</div>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel">
+              <div class="panel-heading"><div><h2>Daily summary</h2><p class="muted">Your activity today</p></div></div>
+              <div id="dailySummary" class="summary-content">Start with one small action today.</div>
+            </article>
+            <article class="panel quote-panel">
+              <span class="quote-mark">“</span>
+              <blockquote id="dailyQuote">Great things are done by a series of small things brought together.</blockquote>
+              <small>— Vincent van Gogh</small>
+            </article>
+          </div>
+        </section>
+
+        <!-- HABITS -->
+        <section class="view" id="view-habits">
+          <div class="page-heading">
+            <div><p class="eyebrow">CONSISTENCY BUILDS CHARACTER</p><h1>Habit tracker</h1><p class="muted">Create routines and track your consistency.</p></div>
+            <button class="primary-button" id="addHabitButton" type="button">＋ Add habit</button>
+          </div>
+          <div class="stats-grid compact-stats">
+            <article class="stat-card"><p>Today's completion</p><strong id="habitTodayPercent">0%</strong></article>
+            <article class="stat-card"><p>Habits completed</p><strong id="habitCompletedCount">0 / 0</strong></article>
+            <article class="stat-card"><p>Best current streak</p><strong id="habitBestStreak">0 days</strong></article>
+          </div>
+          <article class="panel">
+            <div class="panel-heading"><div><h2>Daily habits</h2><p class="muted" id="habitDateLabel">Today's checklist</p></div><input type="date" id="habitDate" class="date-input" aria-label="Choose habit date"></div>
+            <div id="habitList" class="item-list"></div>
+          </article>
+          <article class="panel">
+            <div class="panel-heading"><div><h2>Weekly progress</h2><p class="muted">Your habit completion over the last seven days</p></div></div>
+            <div id="habitWeeklyChart" class="chart-area"></div>
+          </article>
+          <div id="habitFormWrap" class="panel form-panel" hidden>
+            <div class="panel-heading"><h2 id="habitFormTitle">Add a habit</h2><button class="icon-button" data-close="habitFormWrap" type="button" aria-label="Close">×</button></div>
+            <form id="habitForm">
+              <input type="hidden" id="habitId">
+              <label for="habitName">Habit name</label><input id="habitName" required maxlength="60" placeholder="e.g. Read for 20 minutes">
+              <label for="habitSchedule">Schedule</label>
+              <select id="habitSchedule"><option value="daily">Every day</option><option value="weekdays">Weekdays</option><option value="weekends">Weekends</option></select>
+              <div class="form-actions"><button class="secondary-button" data-close="habitFormWrap" type="button">Cancel</button><button class="primary-button" type="submit">Save habit</button></div>
+            </form>
+          </div>
+        </section>
+
+        <!-- DIARY -->
+        <section class="view" id="view-diary">
+          <div class="page-heading"><div><p class="eyebrow">YOUR PRIVATE CORNER</p><h1>Digital diary</h1><p class="muted">Capture thoughts, memories and moments.</p></div><button class="primary-button" id="newDiaryButton" type="button">＋ New entry</button></div>
+          <div class="diary-layout">
+            <article class="panel diary-editor">
+              <div class="panel-heading"><div><h2 id="diaryEditorTitle">Today's journal</h2><p class="muted" id="diarySaveStatus">Your writing is saved on this device.</p></div></div>
+              <form id="diaryForm">
+                <input type="hidden" id="diaryId">
+                <label for="diaryDate">Entry date</label><input type="date" id="diaryDate" required>
+                <label for="diaryMood">How are you feeling?</label>
+                <select id="diaryMood"><option value="😊 Happy">😊 Happy</option><option value="😌 Calm">😌 Calm</option><option value="😐 Okay">😐 Okay</option><option value="😔 Sad">😔 Sad</option><option value="😤 Stressed">😤 Stressed</option><option value="🔥 Motivated">🔥 Motivated</option><option value="🙏 Grateful">🙏 Grateful</option></select>
+                <label for="diaryTitle">Title</label><input id="diaryTitle" maxlength="100" placeholder="Give this day a title">
+                <label for="diaryContent">Your thoughts</label><textarea id="diaryContent" rows="9" placeholder="Dear diary..." required></textarea>
+                <label for="diaryTags">Tags <span class="muted">(separate with commas)</span></label><input id="diaryTags" placeholder="personal, college, gratitude">
+                <div class="form-actions"><button class="secondary-button" id="clearDiaryButton" type="button">Clear</button><button class="primary-button" type="submit">Save entry</button></div>
+              </form>
+            </article>
+            <article class="panel">
+              <div class="panel-heading"><div><h2>Past entries</h2><p class="muted">Revisit your memories</p></div></div>
+              <input type="search" id="diarySearch" class="search-input" placeholder="Search entries...">
+              <div id="diaryEntries" class="item-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- TO-DO -->
+        <section class="view" id="view-todos">
+          <div class="page-heading"><div><p class="eyebrow">MAKE IT HAPPEN</p><h1>To-do list</h1><p class="muted">Organize your responsibilities and priorities.</p></div><button class="primary-button" id="addTaskButton" type="button">＋ Add task</button></div>
+          <div class="stats-grid compact-stats">
+            <article class="stat-card"><p>Total tasks</p><strong id="taskTotal">0</strong></article>
+            <article class="stat-card"><p>Completed</p><strong id="taskCompleted">0</strong></article>
+            <article class="stat-card"><p>Pending</p><strong id="taskPending">0</strong></article>
+          </div>
+          <article class="panel">
+            <div class="filter-row">
+              <select id="taskFilter" aria-label="Filter tasks"><option value="all">All tasks</option><option value="pending">Pending</option><option value="completed">Completed</option><option value="overdue">Overdue</option></select>
+              <select id="taskCategoryFilter" aria-label="Filter by category"><option value="all">All categories</option><option>Personal</option><option>College</option><option>UPSC</option><option>Coding</option><option>Health</option><option>Other</option></select>
+              <select id="taskSort" aria-label="Sort tasks"><option value="date">Due date</option><option value="priority">Priority</option><option value="newest">Newest first</option></select>
+            </div>
+            <div id="taskList" class="item-list"></div>
+          </article>
+          <div id="taskFormWrap" class="panel form-panel" hidden>
+            <div class="panel-heading"><h2 id="taskFormTitle">Add a task</h2><button class="icon-button" data-close="taskFormWrap" type="button" aria-label="Close">×</button></div>
+            <form id="taskForm">
+              <input type="hidden" id="taskId">
+              <label for="taskTitle">Task</label><input id="taskTitle" required maxlength="120" placeholder="What do you need to do?">
+              <div class="form-row">
+                <div><label for="taskDue">Due date</label><input type="date" id="taskDue"></div>
+                <div><label for="taskPriority">Priority</label><select id="taskPriority"><option>Medium</option><option>High</option><option>Low</option></select></div>
+              </div>
+              <label for="taskCategory">Category</label><select id="taskCategory"><option>Personal</option><option>College</option><option>UPSC</option><option>Coding</option><option>Health</option><option>Other</option></select>
+              <div class="form-actions"><button class="secondary-button" data-close="taskFormWrap" type="button">Cancel</button><button class="primary-button" type="submit">Save task</button></div>
+            </form>
+          </div>
+        </section>
+
+        <!-- ROUTINE -->
+        <section class="view" id="view-routine">
+          <div class="page-heading"><div><p class="eyebrow">DESIGN YOUR DAY</p><h1>Daily routine</h1><p class="muted">Give your day a structure that works for you.</p></div><button class="primary-button" id="addRoutineButton" type="button">＋ Add activity</button></div>
+          <article class="panel">
+            <div class="panel-heading"><div><h2>Today's schedule</h2><p class="muted">Mark activities as you complete them.</p></div><strong id="routineProgress">0%</strong></div>
+            <div class="progress-track large"><span id="routineProgressBar"></span></div>
+            <div id="routineList" class="timeline-list"></div>
+          </article>
+          <div id="routineFormWrap" class="panel form-panel" hidden>
+            <div class="panel-heading"><h2 id="routineFormTitle">Add activity</h2><button class="icon-button" data-close="routineFormWrap" type="button" aria-label="Close">×</button></div>
+            <form id="routineForm">
+              <input type="hidden" id="routineId">
+              <label for="routineTitle">Activity</label><input id="routineTitle" required maxlength="80" placeholder="e.g. Morning exercise">
+              <div class="form-row"><div><label for="routineStart">Start time</label><input type="time" id="routineStart" required></div><div><label for="routineEnd">End time</label><input type="time" id="routineEnd" required></div></div>
+              <div class="form-actions"><button class="secondary-button" data-close="routineFormWrap" type="button">Cancel</button><button class="primary-button" type="submit">Save activity</button></div>
+            </form>
+          </div>
+        </section>
+
+        <!-- STUDY -->
+        <section class="view" id="view-study">
+          <div class="page-heading"><div><p class="eyebrow">FOCUSED TIME IS POWERFUL</p><h1>Study tracker</h1><p class="muted">Measure your effort and build focused study habits.</p></div></div>
+          <div class="study-layout">
+            <article class="panel timer-panel">
+              <p class="eyebrow">FOCUS SESSION</p>
+              <div class="timer-display" id="studyTimer">00:00:00</div>
+              <label for="studySubject">What are you studying?</label>
+              <input id="studySubject" maxlength="80" placeholder="e.g. Java, UPSC Polity, Mathematics">
+              <div class="timer-controls"><button class="primary-button" id="startStudyButton" type="button">▶ Start studying</button><button class="secondary-button" id="stopStudyButton" type="button" disabled>■ Stop session</button></div>
+              <p class="muted" id="studyTimerStatus" aria-live="polite">Your study session has not started.</p>
+            </article>
+            <article class="panel">
+              <div class="panel-heading"><div><h2>Today's study time</h2><p class="muted">Your focused learning time</p></div></div>
+              <strong class="large-stat" id="studyTodayTotal">0m</strong>
+              <div id="studyWeeklyChart" class="chart-area"></div>
+            </article>
+          </div>
+          <article class="panel"><div class="panel-heading"><div><h2>Session history</h2><p class="muted">Your recently completed sessions</p></div></div><div id="studyHistory" class="item-list"></div></article>
+        </section>
+
+        <!-- GOALS -->
+        <section class="view" id="view-goals">
+          <div class="page-heading"><div><p class="eyebrow">THINK BIG, START SMALL</p><h1>Personal goals</h1><p class="muted">Turn your ambitions into achievable milestones.</p></div><button class="primary-button" id="addGoalButton" type="button">＋ Add goal</button></div>
+          <div id="goalList" class="goal-grid"></div>
+          <div id="goalFormWrap" class="panel form-panel" hidden>
+            <div class="panel-heading"><h2 id="goalFormTitle">Add a goal</h2><button class="icon-button" data-close="goalFormWrap" type="button" aria-label="Close">×</button></div>
+            <form id="goalForm">
+              <input type="hidden" id="goalId">
+              <label for="goalTitle">Goal</label><input id="goalTitle" required maxlength="120" placeholder="e.g. Complete Java DSA fundamentals">
+              <label for="goalDescription">Description</label><textarea id="goalDescription" rows="3" placeholder="Why is this goal important?"></textarea>
+              <label for="goalDate">Target date</label><input type="date" id="goalDate">
+              <label for="goalMilestones">Milestones <span class="muted">(one per line)</span></label><textarea id="goalMilestones" rows="4" placeholder="Finish the basics&#10;Complete practice problems&#10;Build a project"></textarea>
+              <div class="form-actions"><button class="secondary-button" data-close="goalFormWrap" type="button">Cancel</button><button class="primary-button" type="submit">Save goal</button></div>
+            </form>
+          </div>
+        </section>
+
+        <!-- ANALYTICS -->
+        <section class="view" id="view-analytics">
+          <div class="page-heading"><div><p class="eyebrow">REFLECT AND IMPROVE</p><h1>Progress analytics</h1><p class="muted">Understand your progress over time.</p></div><select id="analyticsPeriod" class="date-input"><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select></div>
+          <div class="stats-grid">
+            <article class="stat-card"><p>Habit completion</p><strong id="analyticsHabit">0%</strong></article>
+            <article class="stat-card"><p>Tasks completed</p><strong id="analyticsTasks">0</strong></article>
+            <article class="stat-card"><p>Study hours</p><strong id="analyticsStudy">0h</strong></article>
+            <article class="stat-card"><p>Productivity score</p><strong id="analyticsScore">0%</strong></article>
+          </div>
+          <div class="dashboard-grid">
+            <article class="panel"><div class="panel-heading"><div><h2>Study time</h2><p class="muted">Daily focused hours</p></div></div><div id="analyticsStudyChart" class="chart-area"></div></article>
+            <article class="panel"><div class="panel-heading"><div><h2>Habit consistency</h2><p class="muted">Daily completion rate</p></div></div><div id="analyticsHabitChart" class="chart-area"></div></article>
+          </div>
+          <article class="panel"><div class="panel-heading"><div><h2>Task progress</h2><p class="muted">Completed compared with pending tasks</p></div></div><div id="analyticsTaskSummary"></div></article>
+        </section>
+
+        <!-- BACKUP -->
+        <section class="view" id="view-backup">
+          <div class="page-heading"><div><p class="eyebrow">YOUR DATA, YOUR CONTROL</p><h1>Backup & restore</h1><p class="muted">Keep a safe copy of your personal information.</p></div></div>
+          <div class="dashboard-grid">
+            <article class="panel">
+              <div class="stat-icon purple">↓</div><h2>Export backup</h2>
+              <p class="muted">Download your habits, diary, tasks, routine, study sessions and goals as a JSON file.</p>
+              <button class="primary-button" id="exportBackupButton" type="button">Download full backup</button>
+              <p class="muted" id="backupLastExport"></p>
+            </article>
+            <article class="panel">
+              <div class="stat-icon blue">↑</div><h2>Restore backup</h2>
+              <p class="muted">Import a backup JSON file. You can merge its records with existing data or replace current data.</p>
+              <label for="backupFile">Choose backup file</label><input type="file" id="backupFile" accept=".json,application/json">
+              <label for="restoreMode">Restore method</label><select id="restoreMode"><option value="merge">Merge with existing data</option><option value="replace">Replace all current data</option></select>
+              <button class="primary-button" id="importBackupButton" type="button">Restore backup</button>
+            </article>
+          </div>
+          <article class="panel"><h2>Important</h2><p class="muted">Your data is stored in this browser on this device. Export backups regularly. Clearing browser data, uninstalling the browser, or losing your device may remove your records. This app does not automatically sync between devices.</p></article>
+        </section>
+
+        <!-- SETTINGS -->
+        <section class="view" id="view-settings">
+          <div class="page-heading"><div><p class="eyebrow">MAKE IT YOUR OWN</p><h1>Settings</h1><p class="muted">Customize your personal workspace.</p></div></div>
+          <article class="panel settings-panel">
+            <div class="setting-row"><div><strong>Appearance</strong><p class="muted">Choose how the application looks.</p></div><select id="themeSelect"><option value="light">Light theme</option><option value="dark">Dark theme</option></select></div>
+            <div class="setting-row"><div><strong>Your display name</strong><p class="muted">Used in your dashboard greeting.</p></div><input id="userName" maxlength="40" placeholder="Your name"></div>
+            <div class="setting-row"><div><strong>Week starts on</strong><p class="muted">Choose the first day of your week.</p></div><select id="weekStart"><option value="1">Monday</option><option value="0">Sunday</option></select></div>
+            <div class="setting-row"><div><strong>Daily study goal</strong><p class="muted">Your target study time in minutes.</p></div><input type="number" id="studyGoalMinutes" min="1" max="1440" value="180"></div>
+            <div class="setting-row"><div><strong>Save preferences</strong><p class="muted">Apply your personal settings.</p></div><button class="primary-button" id="saveSettingsButton" type="button">Save settings</button></div>
+          </article>
+          <article class="panel danger-panel">
+            <h2>Data management</h2><p class="muted">Resetting deletes all application records stored in this browser. Export a backup first if you may need your data later.</p>
+            <button class="danger-button" id="resetAppButton" type="button">Reset all application data</button>
+          </article>
+<p class="muted app-version">SK'S DAILY LIFE · Personal productivity workspace</p>        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Mobile bottom navigation -->
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <button class="mobile-nav-link active" data-view="dashboard"><span>⌂</span><small>Home</small></button>
+    <button class="mobile-nav-link" data-view="habits"><span>✓</span><small>Habits</small></button>
+    <button class="mobile-nav-link" data-view="todos"><span>☷</span><small>Tasks</small></button>
+    <button class="mobile-nav-link" data-view="study"><span>▣</span><small>Study</small></button>
+    <button class="mobile-nav-link" data-view="settings"><span>⚙</span><small>Settings</small></button>
+  </nav>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+  <div id="appLoading" class="loading-screen"><div class="loading-mark">SK</div><p>Preparing your day...</p></div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

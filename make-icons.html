@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MY DAILY LIFE — Icon Generator</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f3fb;
+    color: #24233a;
+    padding: 30px 16px;
+    text-align: center;
+  }
+  .card {
+    max-width: 440px;
+    margin: 30px auto;
+    background: white;
+    padding: 24px;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px #25204415;
+  }
+  canvas {
+    width: 180px;
+    height: 180px;
+    border-radius: 25px;
+    display: block;
+    margin: 20px auto;
+  }
+  button {
+    display: block;
+    width: 100%;
+    margin: 12px 0;
+    padding: 15px;
+    border: 0;
+    border-radius: 10px;
+    background: #635bdb;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  p { color: #77758a; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h2>MY DAILY LIFE</h2>
+  <p>Generate your three application icons.</p>
+  <canvas id="preview" width="512" height="512"></canvas>
+  <button onclick="downloadIcon(192, 'icon-192.png', false)">
+    Download 192 × 192 icon
+  </button>
+  <button onclick="downloadIcon(512, 'icon-512.png', false)">
+    Download 512 × 512 icon
+  </button>
+  <button onclick="downloadIcon(512, 'icon-512-maskable.png', true)">
+    Download 512 × 512 maskable icon
+  </button>
+  <p>Save all three downloaded PNG files inside your project's icons folder.</p>
+</div>
+
+<script>
+function drawIcon(ctx, size, maskable) {
+  const scale = size / 512;
+  ctx.save();
+  ctx.scale(scale, scale);
+
+  const bg = ctx.createLinearGradient(0, 0, 512, 512);
+  bg.addColorStop(0, "#8177f5");
+  bg.addColorStop(1, "#4840ae");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, 512, 512);
+
+  // Keep the main symbol within the maskable safe area.
+  ctx.translate(256, 256);
+  ctx.scale(maskable ? 0.76 : 1, maskable ? 0.76 : 1);
+  ctx.translate(-256, -256);
+
+  // Calendar body
+  ctx.shadowColor = "#27205a55";
+  ctx.shadowBlur = 28;
+  ctx.shadowOffsetY = 14;
+  ctx.fillStyle = "#ffffff";
+  roundRect(ctx, 112, 105, 288, 302, 42);
+  ctx.fill();
+  ctx.shadowColor = "transparent";
+  ctx.shadowBlur = 0;
+  ctx.shadowOffsetY = 0;
+
+  // Calendar header
+  ctx.fillStyle = "#e9e7ff";
+  roundRect(ctx, 112, 105, 288, 83, 40);
+  ctx.fill();
+  ctx.fillStyle = "#635bdb";
+  ctx.fillRect(112, 150, 288, 38);
+
+  // Calendar rings
+  ctx.strokeStyle = "#ffffff";
+  ctx.lineWidth = 15;
+  ctx.lineCap = "round";
+  [190, 322].forEach(x => {
+    ctx.beginPath();
+    ctx.moveTo(x, 91);
+    ctx.lineTo(x, 125);
+    ctx.stroke();
+  });
+
+  // Calendar date dots
+  ctx.fillStyle = "#bcb7f5";
+  [[168,231],[256,231],[344,231],[168,299],[256,299]].forEach(([x,y]) => {
+    ctx.beginPath();
+    ctx.arc(x,y,12,0,Math.PI*2);
+    ctx.fill();
+  });
+
+  // Completed day
+  ctx.fillStyle = "#635bdb";
+  ctx.beginPath();
+  ctx.arc(344,299,28,0,Math.PI*2);
+  ctx.fill();
+
+  // Check mark
+  ctx.strokeStyle = "#ffffff";
+  ctx.lineWidth = 10;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.beginPath();
+  ctx.moveTo(331,299);
+  ctx.lineTo(341,309);
+  ctx.lineTo(359,287);
+  ctx.stroke();
+
+  ctx.restore();
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, r);
+}
+
+function downloadIcon(size, filename, maskable) {
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+
+  const ctx = canvas.getContext("2d");
+  drawIcon(ctx, size, maskable);
+
+  const link = document.createElement("a");
+  link.download = filename;
+  link.href = canvas.toDataURL("image/png");
+  link.click();
+}
+
+drawIcon(document.getElementById("preview").getContext("2d"), 512, false);
+</script>
+</body>
+</html>
